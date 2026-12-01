@@ -967,3 +967,53 @@ There are several reasons why applications may trust requests coming from the lo
 ## Key Takeaway
 
 SSRF becomes especially dangerous when the server trusts requests made from `localhost` or `127.0.0.1`. By abusing this trust, an attacker may access internal services, bypass security controls, or gain administrative access that should never be exposed externally.
+
+## Lab 8: Basic SSRF against the local server
+
+The objective of this lab is to trick the server into sending a request to its own loopback address (`localhost` / `127.0.0.1`), bypassing access controls on the admin interface so we can delete the user `carlos`.
+
+### 1. Intercepting the Stock Check Request
+
+On a product page, clicking **Check stock** triggers a `POST /product/stock` request containing a URL-encoded `stockApi` body parameter:
+
+```http
+stockApi=http%3A%2F%2Fstock.weliketoshop.net%3A8080%2Fproduct%2Fstock%2Fcheck%3FproductId%3D1%26storeId%3D1
+```
+
+In Burp Suite, you can view the decoded parameter in the **Inspector** panel (or select it and press `Ctrl+Shift+U` to URL-decode it; note that `Ctrl+U` URL-encodes). Send this request to **Repeater** (`Ctrl+R`).
+
+![](../../../assets/Pasted%20image%2020261201111624.png)
+
+### 2. Accessing the Admin Panel via SSRF
+
+In **Repeater**, replace the `stockApi` parameter value with `http://localhost/admin`:
+
+```http
+stockApi=http://localhost/admin
+```
+
+Because `localhost` resolves to the server's loopback address (`127.0.0.1`), the server sends the request to itself. Since the admin interface trusts requests originating from loopback, the server returns the admin page—rendered in Burp's **Render** tab showing the `wiener` and `carlos` accounts along with their **Delete** links.
+
+![](../../../assets/Pasted%20image%2020261201111814.png)
+
+### 3. Why Direct Deletion Fails
+
+If we try to open the admin link or delete `carlos` directly from the browser instead of going through `stockApi`, the server blocks the request with:
+
+> `Admin interface only available if logged in as an administrator, or if requested from loopback`
+
+This happens because direct requests come from our external client rather than the server's loopback interface, and we are not logged in as an administrator. To delete `carlos`, the delete action must also be triggered through the SSRF vulnerability.
+
+![](../../../assets/Pasted%20image%2020261201113323.png)
+
+### 4. Deleting `carlos` via SSRF
+
+From the admin page response (where the delete target is `/admin/delete?username=carlos`), update `stockApi` in **Repeater** to target that endpoint:
+
+```http
+stockApi=http://localhost/admin/delete?username=carlos
+```
+
+Here, `/admin/delete` is the endpoint path and `username=carlos` is the query parameter specifying which user to delete. Sending this request causes the server to issue the delete request to itself over loopback, returning `HTTP/2 302 Found` (`Location: /admin`), deleting `carlos`, and solving the lab.
+
+![](../../../assets/Pasted%20image%2020261201113449.png)
