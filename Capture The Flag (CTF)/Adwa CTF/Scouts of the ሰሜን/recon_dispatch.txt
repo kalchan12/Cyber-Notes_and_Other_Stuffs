@@ -1,0 +1,27 @@
+===============================================================================
+IMPERIAL SCOUT RECONNAISSANCE DISPATCH
+HEADQUARTERS OF RAS ALULA ENGIDA & FITAWRARI GEBEYEHU
+NIGHT OF 29 YEKATIT 1888 (29 FEBRUARY 1896) — ADVANCE MOUNTAIN VANTAGE
+SESSION ID: 6a578989a48f1886da3fbc0b
+===============================================================================
+
+To His Imperial Majesty Menelik II, King of Kings of Ethiopia:
+
+Our balambaras lookouts, stationed on the precipitous northern crags, report
+enemy columns departing their camp at Sauria under cover of night.
+
+OBSERVED ENEMY DISPOSITIONS:
+  - Native Brigade (Albertone): 14.1500° N, 38.8667° E — Diverging into southern valley.
+  - Central Column (Arimondi):  14.1667° N, 38.9333° E — Advancing toward high ravine.
+  - Right Wing (Dabormida):     14.1833° N, 38.9500° E — Moving through northern gorge.
+  - Reserve (Ellena):           14.1250° N, 38.8333° E — Static at Sauria perimeter.
+
+PRIMARY OBSERVATION REDOUBT:
+  - Coordinates: 14.1750° N, 38.8917° E
+  - Elevation:   2,434 m
+
+INTERCEPTED RUNNER WIRE:
+SrhoFTX{gncxtk-cq-hke_28771958x43568ql}
+
+Fitawrari Gebeyehu — Northern Watch Command
+===============================================================================
