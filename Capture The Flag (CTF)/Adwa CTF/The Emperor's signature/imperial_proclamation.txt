@@ -1,0 +1,9 @@
+IMPERIAL WAR PROCLAMATION (KITET AWAJ)
+Issued by His Imperial Majesty Atse Menelik II, King of Kings of Ethiopia:
+Courier Verification ID: 6a578989a48f1886da3fbc0b
+
+An enemy has come from across the sea to subvert our country and destroy our faith.
+He has begun to encroach on our borders. Now, rise up and defend your heritage!
+
+Royal Order Clearance Flag:
+AdwaCTF{the-emperor-s_81ef97ff309c5da7}
