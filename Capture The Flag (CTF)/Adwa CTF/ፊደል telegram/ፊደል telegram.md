@@ -4,7 +4,6 @@
 * **Difficulty:** Easy
 * **Points:** 300
 * **Date:** Oct 7, 2026
-* **First Blood:** ayalkibetabriham94
 * **Challenge File:** [`message.txt`](file:///home/psycho/ctf/adwactf/ፊደል%20telegram/message.txt)
 
 ---

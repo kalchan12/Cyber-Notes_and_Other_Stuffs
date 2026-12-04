@@ -4,7 +4,6 @@
 * **Difficulty:** Easy
 * **Points:** 400
 * **Date:** Jul 15, 2026
-* **First Blood:** gugut
 * **Target Repository:** [https://github.com/ruspaaa/maria-telal](https://github.com/ruspaaa/maria-telal)
 
 ---

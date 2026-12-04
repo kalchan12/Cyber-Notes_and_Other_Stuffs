@@ -2,7 +2,6 @@
 
 * **Category:** Forensics
 * **Date:** Jul 13, 2026
-* **First Blood:** gugut
 * **Challenge File:** [`ayer_menged.jpg`](file:///home/psycho/ctf/adwactf/Ayer%20Menged/ayer_menged.jpg)
 
 ---
