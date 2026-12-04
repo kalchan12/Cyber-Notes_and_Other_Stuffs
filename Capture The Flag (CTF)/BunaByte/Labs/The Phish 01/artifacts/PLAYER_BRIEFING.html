@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIORITY ONE OPERATION TELECOM TAKEDOWN</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #001112;
+            --bg-gradient: radial-gradient(circle at 50% 0%, #022a2c 0%, #001112 100%);
+            --card-bg: rgba(3, 37, 39, 0.45);
+            --card-border: rgba(0, 229, 255, 0.15);
+            --card-border-hover: rgba(0, 229, 255, 0.4);
+            --neon-cyan: #00e5ff;
+            --neon-teal: #00f5d4;
+            --neon-red: #ff3860;
+            --text-white: #ffffff;
+            --text-muted: #8fa7a8;
+            --font-sans: 'Outfit', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --glow-cyan: 0 0 10px rgba(0, 229, 255, 0.35);
+            --glow-red: 0 0 10px rgba(255, 56, 96, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-dark);
+            background-image: var(--bg-gradient);
+            color: var(--text-white);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient scanline and grid background overlay */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 9999;
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0;
+            padding: 40px 20px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Top Header Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-teal));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+            color: var(--bg-dark);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 22px;
+            letter-spacing: 1.5px;
+            background: linear-gradient(to right, var(--text-white), var(--neon-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .countdown-container {
+            background: rgba(255, 56, 96, 0.08);
+            border: 1px solid rgba(255, 56, 96, 0.25);
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: inset 0 0 10px rgba(255, 56, 96, 0.05);
+        }
+
+        .countdown-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--neon-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            animation: pulse-red 2s infinite;
+        }
+
+        .countdown-timer {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-white);
+            text-shadow: var(--glow-red);
+        }
+
+        /* Memo Header Card */
+        .memo-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .memo-card::before {
+            content: "INTERNAL CLASSIFIED MEMO";
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: var(--neon-red);
+            color: var(--text-white);
+            font-size: 11px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            box-shadow: var(--glow-red);
+        }
+
+        .memo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .memo-item span {
+            color: var(--neon-cyan);
+            font-weight: 700;
+        }
+
+        .memo-subject span {
+            color: var(--neon-red);
+            font-weight: 700;
+        }
+
+        /* Section Typography */
+        h2 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--neon-teal);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 4px solid var(--neon-teal);
+            padding-left: 12px;
+        }
+
+        /* Situation Card & Term Note */
+        .situation-container {
+            margin-bottom: 40px;
+        }
+
+        .ransom-terminal {
+            background: #000c0d;
+            border: 1px solid rgba(255, 56, 96, 0.3);
+            border-radius: 8px;
+            padding: 25px;
+            font-family: var(--font-mono);
+            color: var(--neon-red);
+            font-size: 14px;
+            margin-top: 20px;
+            box-shadow: inset 0 0 15px rgba(255, 56, 96, 0.15), var(--glow-red);
+            white-space: pre-wrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ransom-terminal::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(255, 56, 96, 0.08) 50%);
+            background-size: 100% 4px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Timeline Styles */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .timeline-card:hover {
+            border-color: var(--card-border-hover);
+            transform: translateY(-3px);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .timeline-time {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .timeline-card::after {
+            content: "";
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--neon-teal);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--neon-teal);
+        }
+
+        /* Objectives Mission Grid */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .mission-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .mission-card:hover {
+            border-color: var(--card-border-hover);
+            box-shadow: var(--glow-cyan);
+            transform: translateY(-2px);
+        }
+
+        .mission-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mission-number {
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 32px;
+            color: var(--neon-teal);
+            line-height: 1;
+        }
+
+        .mission-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--neon-cyan);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .mission-card.completed .mission-checkbox {
+            background-color: var(--neon-cyan);
+        }
+
+        .mission-card.completed .mission-checkbox::after {
+            content: "✓";
+            color: var(--bg-dark);
+            font-weight: 900;
+            font-size: 14px;
+        }
+
+        .mission-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .mission-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Evidence Table */
+        .evidence-container {
+            margin-bottom: 40px;
+        }
+
+        .evidence-table-wrapper {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        th,
+        td {
+            padding: 18px 20px;
+        }
+
+        th {
+            background-color: rgba(3, 37, 39, 0.6);
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--neon-cyan);
+            border-bottom: 1px solid var(--card-border);
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: background-color 0.2s ease;
+        }
+
+        tr:hover {
+            background-color: rgba(0, 229, 255, 0.03);
+        }
+
+        td.evidence-number {
+            font-family: var(--font-mono);
+            color: var(--neon-teal);
+            font-weight: 700;
+        }
+
+        td.evidence-source {
+            font-weight: 600;
+        }
+
+        /* Rules section */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .rules-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .rules-card h3 {
+            font-size: 18px;
+            color: var(--neon-cyan);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rules-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .rules-card ul li span {
+            color: var(--text-white);
+            font-weight: 600;
+        }
+
+        .flag-box {
+            font-family: var(--font-mono);
+            background: rgba(0, 229, 255, 0.05);
+            border: 1px solid var(--neon-cyan);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 15px;
+            color: var(--neon-cyan);
+            text-align: center;
+            box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.1);
+        }
+
+        /* Quote / Footer */
+        .footer-quote {
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+            padding-top: 40px;
+            margin-top: 60px;
+        }
+
+        .quote-text {
+            font-style: italic;
+            font-size: 18px;
+            color: var(--neon-teal);
+            margin-bottom: 15px;
+        }
+
+        .good-luck {
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: pulse-teal 2s infinite;
+        }
+
+        /* Keyframe animations */
+        @keyframes pulse-red {
+            0% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes pulse-teal {
+            0% {
+                transform: scale(1);
+                text-shadow: none;
+            }
+
+            50% {
+                transform: scale(1.02);
+                text-shadow: 0 0 15px rgba(0, 245, 212, 0.6);
+            }
+
+            100% {
+                transform: scale(1);
+                text-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .memo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .countdown-container {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Top bar -->
+        <header>
+            <div class="logo-section">
+                <div class="logo-icon">📡</div>
+                <div class="logo-text">OPERATION TELECOM TAKEDOWN</div>
+            </div>
+            <div class="countdown-container">
+                <div class="countdown-label">System Lockdown Impending</div>
+                <div class="countdown-timer" id="countdown">24:00:00</div>
+            </div>
+        </header>
+
+        <!-- Briefing Header -->
+        <section class="memo-card">
+            <div class="memo-grid">
+                <div class="memo-item"><span>TO:</span> Incident Response Team</div>
+                <div class="memo-item"><span>FROM:</span> Chief Information Security Officer</div>
+                <div class="memo-item"><span>DATE:</span> CTF_LAUNCH_DATE</div>
+                <div class="memo-subject"><span>RE:</span> Operation Telecom Takedown</div>
+            </div>
+            <div class="situation-container">
+                <h2>Situation Report</h2>
+                <p>At <strong>02:07 AM</strong> this morning, our Network Operations Center (NOC) received automated
+                    alerts indicating that the <strong>Central Billing Server Cluster</strong> (CBSC) had gone offline.
+                    Within minutes, monitors across the data center displayed the following ransom demands:</p>
+
+                <div class="ransom-terminal">
+                    ╔══════════════════════════════════════════════════════════════╗
+                    ║ ║
+                    ║ YOUR FILES HAVE BEEN ENCRYPTED ║
+                    ║ ║
+                    ║ All customer billing records, call detail records, ║
+                    ║ and subscriber databases have been locked. ║
+                    ║ ║
+                    ║ 5,247,831 customer records are now in our possession. ║
+                    ║ ║
+                    ║ You have 24 HOURS to pay 150 BTC to the following ║
+                    ║ wallet, or we release everything to the public. ║
+                    ║ ║
+                    ║ Wallet: 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa ║
+                    ║ ║
+                    ║ Clock is ticking. ║
+                    ║ ║
+                    ╚══════════════════════════════════════════════════════════════╝</div>
+            </div>
+        </section>
+
+        <!-- What We Know -->
+        <section style="margin-bottom: 40px;">
+            <h2>What We Know</h2>
+            <div class="timeline-grid">
+                <div class="timeline-card">
+                    <div class="timeline-time">02:07 AM</div>
+                    <p>Billing servers go offline. Ransomware demand page is pushed to our primary network controllers.
+                    </p>
+                </div>
+                <div class="timeline-card">
+                    <div class="timeline-time">02:15 AM</div>
+                    <p>NOC confirms the compromise. Internal network segments isolated to prevent further lateral
+                        movement.</p>
+                </div>
+                <div class="timeline-card">
+                    <div class="timeline-time">02:30 AM</div>
+                    <p>CISO activates emergency Incident Response protocol and images server backups.</p>
+                </div>
+                <div class="timeline-card">
+                    <div class="timeline-time">02:45 AM</div>
+                    <p>Log correlates indicate persistence was established several days ago via an external vector.</p>
+                </div>
+                <div class="timeline-card">
+                    <div class="timeline-time">03:00 AM</div>
+                    <p>Complete memory dumps and system artifacts are compiled from the domain controller.</p>
+                </div>
+                <div class="timeline-card">
+                    <div class="timeline-time">04:00 AM</div>
+                    <p>IR team (YOU) activated. Forensic analysis environment initialized.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Your Mission -->
+        <section style="margin-bottom: 40px;">
+            <h2>Your Mission</h2>
+            <div class="mission-grid">
+                <div class="mission-card" onclick="toggleMission(this)">
+                    <div class="mission-header">
+                        <div class="mission-number">01</div>
+                        <div class="mission-checkbox"></div>
+                    </div>
+                    <div class="mission-title">Initial Entry Vector</div>
+                    <div class="mission-desc">How did they get in? Analyze gateways and identify the initial point of
+                        compromise.</div>
+                </div>
+                <div class="mission-card" onclick="toggleMission(this)">
+                    <div class="mission-header">
+                        <div class="mission-number">02</div>
+                        <div class="mission-checkbox"></div>
+                    </div>
+                    <div class="mission-title">Network Activity</div>
+                    <div class="mission-desc">What did they do once inside? Trace attacker commands and file downloads
+                        over network taps.</div>
+                </div>
+                <div class="mission-card" onclick="toggleMission(this)">
+                    <div class="mission-header">
+                        <div class="mission-number">03</div>
+                        <div class="mission-checkbox"></div>
+                    </div>
+                    <div class="mission-title">Persistence Mechanism</div>
+                    <div class="mission-desc">How did they maintain access? Detect tasks, scripts, or backdoor
+                        configurations surviving reboots.</div>
+                </div>
+                <div class="mission-card" onclick="toggleMission(this)">
+                    <div class="mission-header">
+                        <div class="mission-number">04</div>
+                        <div class="mission-checkbox"></div>
+                    </div>
+                    <div class="mission-title">Lateral Movement & Coverup</div>
+                    <div class="mission-desc">Determine tools ran to escalate privilege or clear logs. Parse endpoint
+                        trace history.</div>
+                </div>
+                <div class="mission-card" onclick="toggleMission(this)">
+                    <div class="mission-header">
+                        <div class="mission-number">05</div>
+                        <div class="mission-checkbox"></div>
+                    </div>
+                    <div class="mission-title">Ransom Recovery</div>
+                    <div class="mission-desc">Reverse-engineer the attacker's custom encryption routine and attempt to
+                        restore billing records.</div>
+                </div>
+                <div class="mission-card" onclick="toggleMission(this)">
+                    <div class="mission-header">
+                        <div class="mission-number">06</div>
+                        <div class="mission-checkbox"></div>
+                    </div>
+                    <div class="mission-title">Data Leak Discovery</div>
+                    <div class="mission-desc">Carve exfiltrated records from compromised backups to verify the exact
+                        scope of stolen files.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Evidence Inventory -->
+        <section class="evidence-container">
+            <h2>Evidence Files</h2>
+            <div class="evidence-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 15%">Evidence #</th>
+                            <th style="width: 25%">Source</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="evidence-number">E-01</td>
+                            <td class="evidence-source">Email Gateway</td>
+                            <td>Suspicious external email file flagged prior to incident logs.</td>
+                        </tr>
+                        <tr>
+                            <td class="evidence-number">E-02</td>
+                            <td class="evidence-source">Network TAP</td>
+                            <td>Raw packet capture (.pcap) containing local system traffic history.</td>
+                        </tr>
+                        <tr>
+                            <td class="evidence-number">E-03</td>
+                            <td class="evidence-source">Endpoint System</td>
+                            <td>Exported Windows Security Event logs (.evtx).</td>
+                        </tr>
+                        <tr>
+                            <td class="evidence-number">E-04</td>
+                            <td class="evidence-source">Endpoint System</td>
+                            <td>Registry trace and execution prefetch (.pf) files.</td>
+                        </tr>
+                        <tr>
+                            <td class="evidence-number">E-05</td>
+                            <td class="evidence-source">File Server</td>
+                            <td>Attacker's python script template + encrypted billing database.</td>
+                        </tr>
+                        <tr>
+                            <td class="evidence-number">E-06</td>
+                            <td class="evidence-source">USB Recovery</td>
+                            <td>Physical image backup file salvaged from domain administrative console.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Rules of Engagement -->
+        <section class="rules-grid">
+            <div class="rules-card">
+                <h3>Flag Submission</h3>
+                <ul>
+                    <li>Flags must be submitted in the standardized challenge format. No spaces inside braces.</li>
+                    <li>
+                        <div class="flag-box">EACAS{your_flag_here}</div>
+                    </li>
+                    <li>All flag entries are <span>case-sensitive</span>.</li>
+                </ul>
+            </div>
+            <div class="rules-card">
+                <h3>Hint Policies</h3>
+                <ul>
+                    <li>Hints can be purchased at any time through the competition interface.</li>
+                    <li>Points deducted for hint purchases are <span>permanent</span> and cannot be refunded under any
+                        circumstances.</li>
+                    <li>Plan your hint spending carefully with your team budget.</li>
+                </ul>
+            </div>
+            <div class="rules-card">
+                <h3>General Scoring</h3>
+                <ul>
+                    <li>First to submit a validated challenge flag receives a <span>🩸 First Blood</span> bonus.</li>
+                    <li>Total points available: <span>1,200 points</span>.</li>
+                    <li>Tiebreakers will be evaluated on the <span>earliest timestamp</span> of the final correct
+                        challenge solve.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Quote -->
+        <div class="footer-quote">
+            <p class="quote-text">"The best incident responders don't just find the malware — they tell the whole
+                story."</p>
+            <p class="good-luck">Good luck. The clock is ticking. ⏰</p>
+        </div>
+    </div>
+
+    <!-- Countdown Timer Script -->
+    <script>
+        // Set date to count down to (24 hours from current session)
+        let totalSeconds = 24 * 60 * 60;
+
+        const countdownElement = document.getElementById('countdown');
+
+        function updateTimer() {
+            let hours = Math.floor(totalSeconds / 3600);
+            let minutes = Math.floor((totalSeconds % 3600) / 60);
+            let seconds = totalSeconds % 60;
+
+            hours = String(hours).padStart(2, '0');
+            minutes = String(minutes).padStart(2, '0');
+            seconds = String(seconds).padStart(2, '0');
+
+            countdownElement.textContent = `${hours}:${minutes}:${seconds}`;
+
+            if (totalSeconds > 0) {
+                totalSeconds--;
+            } else {
+                clearInterval(timerInterval);
+                countdownElement.style.color = '#ff3860';
+                countdownElement.textContent = "00:00:00";
+            }
+        }
+
+        // Initial call
+        updateTimer();
+        const timerInterval = setInterval(updateTimer, 1000);
+
+        // Mission Toggle Completion
+        function toggleMission(card) {
+            card.classList.toggle('completed');
+        }
+
+        // Dynamically insert current Date
+        const dateString = new Date().toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        document.body.innerHTML = document.body.innerHTML.replace('CTF_LAUNCH_DATE', dateString);
+    </script>
+</body>
+
+</html>

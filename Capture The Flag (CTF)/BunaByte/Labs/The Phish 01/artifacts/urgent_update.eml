@@ -1,0 +1,126 @@
+Received: from mail-gw.telecom-corp.local (mail-gw.telecom-corp.local [192.168.10.25])
+	by mx-primary.telecom-corp.local (Postfix) with ESMTPS id 4X7vRd3FbGz9kLm
+	for <a.mansour@telecom-corp.local>; Mon, 14 Jun 2026 01:47:23 +0300 (AST)
+Received: from mail-filter.telecom-corp.local (mail-filter.telecom-corp.local [192.168.10.30])
+	by mail-gw.telecom-corp.local (Postfix) with ESMTP id 8B2nKp5HdJw3mNq
+	for <a.mansour@telecom-corp.local>; Mon, 14 Jun 2026 01:47:22 +0300 (AST)
+Received: from smtp-relay.telecom-corp.local (unknown [10.99.5.105])
+	by mail-filter.telecom-corp.local (Postfix) with ESMTP id 3R9wTx2CfKv7pQs
+	for <a.mansour@telecom-corp.local>; Mon, 14 Jun 2026 01:47:21 +0300 (AST)
+	(envelope-from it-updates@telecom-corp.local)
+Received: from localhost (localhost [127.0.0.1])
+	by smtp-relay.telecom-corp.local (Postfix) with ESMTP id 7F4bMn8GjLx1rWv
+	; Mon, 14 Jun 2026 01:47:20 +0300 (AST)
+X-Mailer: Microsoft Outlook 16.0
+X-Originating-IP: [10.99.5.105]
+MIME-Version: 1.0
+Date: Mon, 14 Jun 2026 01:47:19 +0300
+Message-ID: <5f8a2c3d-7e91-4b6a-a8d4-3f2e1c9b7d5e@telecom-corp.local>
+From: "IT Infrastructure Team" <it-updates@telecom-corp.local>
+To: "Ahmad Mansour" <a.mansour@telecom-corp.local>
+Subject: [URGENT] Critical Billing Server Security Patch - Immediate Action Required
+Content-Type: multipart/alternative;
+	boundary="----=_Part_8473_1928374650.1718321239000"
+X-Priority: 1 (Highest)
+X-MSMail-Priority: High
+Importance: High
+X-Spam-Status: No, score=1.2 required=5.0
+X-Spam-Score: 1.2
+Authentication-Results: mail-gw.telecom-corp.local;
+	spf=softfail smtp.mailfrom=it-updates@telecom-corp.local;
+	dkim=none;
+	dmarc=fail (p=none) header.from=telecom-corp.local
+
+------=_Part_8473_1928374650.1718321239000
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+Ahmad,
+
+CRITICAL - Immediate action required.
+
+We have detected a vulnerability in the billing server cluster (CVE-2026-41783) that is being actively exploited in the wild. All systems administrators with CBSC access must install the emergency patch IMMEDIATELY.
+
+This patch addresses a remote code execution vulnerability in the billing database connector. Failure to patch within the next 2 hours will result in automatic system lockdown per our security policy.
+
+Download and install the patch here:
+http://telecom-update-server.local/updates/billing_patch_v2.exe
+
+Installation instructions:
+1. Download the patch file
+2. Right-click and "Run as Administrator"
+3. Restart the billing service when prompted
+4. Verify connectivity to CBSC-PRIMARY
+
+This update has been approved by the Security Operations Center and the CTO.
+
+Do NOT forward this email to non-admin personnel.
+
+Best regards,
+Khalid Al-Rashid
+Senior Infrastructure Engineer
+IT Infrastructure Team
+Extension: 4471
+
+CONFIDENTIALITY NOTICE: This email and any attachments are for the exclusive and confidential use of the intended recipient. If you are not the intended recipient, please do not read, distribute, or take action based on this message.
+
+------=_Part_8473_1928374650.1718321239000
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html>
+<head><meta charset=3D"UTF-8"></head>
+<body style=3D"font-family: Calibri, Arial, sans-serif; font-size: 14px; co=
+lor: #333333;">
+
+<p>Ahmad,</p>
+
+<p style=3D"color: #cc0000; font-weight: bold; font-size: 16px;">CRITICAL =
+- Immediate action required.</p>
+
+<p>We have detected a vulnerability in the billing server cluster (<strong>=
+CVE-2026-41783</strong>) that is being actively exploited in the wild. All =
+systems administrators with CBSC access must install the emergency patch IM=
+MEDIATELY.</p>
+
+<p>This patch addresses a remote code execution vulnerability in the billin=
+g database connector. Failure to patch within the next <strong>2 hours</str=
+ong> will result in automatic system lockdown per our security policy.</p>
+
+<p><a href=3D"http://telecom-update-server.local/updates/billing_patch_v2.e=
+xe" style=3D"background-color: #0078d4; color: white; padding: 12px 24px; =
+text-decoration: none; border-radius: 4px; font-weight: bold; display: inl=
+ine-block;">&#x1F6E1; Download Critical Patch</a></p>
+
+<p style=3D"font-size: 12px; color: #666;">Installation instructions:</p>
+<ol style=3D"font-size: 12px; color: #666;">
+<li>Download the patch file</li>
+<li>Right-click and "Run as Administrator"</li>
+<li>Restart the billing service when prompted</li>
+<li>Verify connectivity to CBSC-PRIMARY</li>
+</ol>
+
+<p>This update has been approved by the Security Operations Center and the =
+CTO.</p>
+
+<p style=3D"color: #cc0000; font-size: 12px;"><em>Do NOT forward this emai=
+l to non-admin personnel.</em></p>
+
+<hr style=3D"border: none; border-top: 1px solid #cccccc;">
+<p style=3D"font-size: 12px; color: #888888;">
+<strong>Khalid Al-Rashid</strong><br>
+Senior Infrastructure Engineer<br>
+IT Infrastructure Team<br>
+Extension: 4471<br>
+</p>
+
+<p style=3D"font-size: 10px; color: #aaaaaa;">CONFIDENTIALITY NOTICE: This=
+ email and any attachments are for the exclusive and confidential use of th=
+e intended recipient. If you are not the intended recipient, please do not =
+read, distribute, or take action based on this message.</p>
+
+</body>
+</html>
+
+------=_Part_8473_1928374650.1718321239000--
